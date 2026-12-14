@@ -15,7 +15,9 @@ import path from "node:path";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
-const source = readFileSync(path.join(REPO_ROOT, "razorpay-checkout.js"), "utf8");
+// Site files live in public/ (the only folder deployed to Pages).
+const PUBLIC_ROOT = path.join(REPO_ROOT, "public");
+const source = readFileSync(path.join(PUBLIC_ROOT, "razorpay-checkout.js"), "utf8");
 
 function loadCheckoutHelpers() {
   const start = source.indexOf("function compactFundKey(");

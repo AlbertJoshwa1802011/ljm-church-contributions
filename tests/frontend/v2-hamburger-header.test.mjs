@@ -15,8 +15,10 @@ import path from "node:path";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
-const css = readFileSync(path.join(REPO_ROOT, "v2", "shared.css"), "utf8");
-const v2Pages = readdirSync(path.join(REPO_ROOT, "v2")).filter((f) => f.endsWith(".html"));
+// Site files live in public/ (the only folder deployed to Pages).
+const PUBLIC_ROOT = path.join(REPO_ROOT, "public");
+const css = readFileSync(path.join(PUBLIC_ROOT, "v2", "shared.css"), "utf8");
+const v2Pages = readdirSync(path.join(PUBLIC_ROOT, "v2")).filter((f) => f.endsWith(".html"));
 
 test("v2 shared.css: hamburger is display:flex at every width (not desktop-hidden)", () => {
   assert.match(
@@ -67,7 +69,7 @@ test("v2 shared.css: .brand can shrink so header-actions keeps its slot", () => 
 test("v2 pages: every page still wires the existing hamburger + drawer", () => {
   assert.ok(v2Pages.length >= 10, "expected the full set of v2 html pages");
   for (const page of v2Pages) {
-    const html = readFileSync(path.join(REPO_ROOT, "v2", page), "utf8");
+    const html = readFileSync(path.join(PUBLIC_ROOT, "v2", page), "utf8");
     assert.match(html, /id="hamburgerBtn"/, `${page} must keep #hamburgerBtn`);
     assert.match(html, /id="navDrawer"/, `${page} must keep #navDrawer`);
     assert.match(html, /id="navDrawerClose"/, `${page} must keep #navDrawerClose`);

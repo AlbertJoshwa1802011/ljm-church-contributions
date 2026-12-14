@@ -8,7 +8,7 @@ This is a **static site with no build step** — plain HTML/CSS/vanilla JavaScri
 
 | Layer | What it is |
 |---|---|
-| Frontend | Multi-page site (`index.html`, `admin.html`, `members.html`, `funds.html`, `impact.html`, `subscriptions.html`, `about.html`, `member.html`), shared logic in root-level `.js`/`.css` files |
+| Frontend | Multi-page site (`index.html`, `admin.html`, `members.html`, `funds.html`, `impact.html`, `subscriptions.html`, `about.html`, `member.html`), shared logic in `.js`/`.css` files, plus the v2 site in `v2/`. All of it lives in `public/`, the only folder deployed |
 | Backend | [Cloudflare Pages Functions](https://developers.cloudflare.com/pages/functions/) — one file per route under `functions/api/*.js` |
 | Database | [Cloudflare D1](https://developers.cloudflare.com/d1/) (SQLite), binding name `DB` — schema in `schema.sql`, incremental changes in `migrations/*.sql` |
 | Payments | [Razorpay](https://razorpay.com/) checkout, verified server-side in `functions/api/webhook.js` |
@@ -18,10 +18,10 @@ This is a **static site with no build step** — plain HTML/CSS/vanilla JavaScri
 
 ## Local development
 
-There's no dev server for the frontend — open the HTML files directly, or serve the repo root with any static file server. For the API layer, use [Wrangler](https://developers.cloudflare.com/workers/wrangler/):
+There's no dev server for the frontend — open the HTML files directly, or serve the `public/` folder with any static file server. For the API layer, use [Wrangler](https://developers.cloudflare.com/workers/wrangler/):
 
 ```bash
-npx wrangler pages dev . --d1=DB
+npx wrangler pages dev public --d1=DB
 ```
 
 See [DATABASE_SETUP.md](DATABASE_SETUP.md) for creating and binding the D1 database, and applying `schema.sql` for a fresh install.

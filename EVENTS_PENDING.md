@@ -105,5 +105,5 @@ quality, no DB bloat, free tier):
 1. Read `EVENTS_SETUP.md` and the "Already shipped" section above.
 2. Confirm the four **open questions** under task 1 with the trustee.
 3. Implement task 1 following the referenced files (clone the existing patterns).
-4. Verify with `npm test`, then `npx wrangler pages dev .` + the browser (see the
+4. Verify with `npm test`, then `npx wrangler pages dev public` + the browser (see the
    verification section in the repo's PR #11 for how the API + page were tested).

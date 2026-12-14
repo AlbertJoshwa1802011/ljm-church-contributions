@@ -9,11 +9,13 @@ import path from "path";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
-const css = readFileSync(path.join(REPO_ROOT, "v2", "shared.css"), "utf8");
-const tabbar = readFileSync(path.join(REPO_ROOT, "v2", "tabbar.js"), "utf8");
-const i18n = readFileSync(path.join(REPO_ROOT, "v2", "i18n.js"), "utf8");
-const giveFlow = readFileSync(path.join(REPO_ROOT, "v2", "give-flow.html"), "utf8");
-const v2Pages = readdirSync(path.join(REPO_ROOT, "v2")).filter((f) => f.endsWith(".html"));
+// Site files live in public/ (the only folder deployed to Pages).
+const PUBLIC_ROOT = path.join(REPO_ROOT, "public");
+const css = readFileSync(path.join(PUBLIC_ROOT, "v2", "shared.css"), "utf8");
+const tabbar = readFileSync(path.join(PUBLIC_ROOT, "v2", "tabbar.js"), "utf8");
+const i18n = readFileSync(path.join(PUBLIC_ROOT, "v2", "i18n.js"), "utf8");
+const giveFlow = readFileSync(path.join(PUBLIC_ROOT, "v2", "give-flow.html"), "utf8");
+const v2Pages = readdirSync(path.join(PUBLIC_ROOT, "v2")).filter((f) => f.endsWith(".html"));
 
 function blockAfter(source, marker) {
   const idx = source.indexOf(marker);
@@ -74,7 +76,7 @@ test("v2 tabbar.js: Home / Events / Give / Pray / More, and More uses the existi
 test("v2 pages: every HTML page loads tabbar.js and keeps hamburger/drawer wiring", () => {
   assert.ok(v2Pages.length >= 10, "expected the full set of v2 html pages");
   for (const page of v2Pages) {
-    const html = readFileSync(path.join(REPO_ROOT, "v2", page), "utf8");
+    const html = readFileSync(path.join(PUBLIC_ROOT, "v2", page), "utf8");
     assert.match(html, /src="tabbar\.js"/, `${page} must load tabbar.js`);
     assert.match(html, /id="hamburgerBtn"/, `${page} must keep #hamburgerBtn`);
     assert.match(html, /id="navDrawer"/, `${page} must keep #navDrawer`);
@@ -99,7 +101,7 @@ test("v2 give-flow: Razorpay checkout class names and script stay frozen", () =>
 
 test("frozen money path files are still the production handlers", () => {
   const webhook = readFileSync(path.join(REPO_ROOT, "functions", "api", "webhook.js"), "utf8");
-  const checkout = readFileSync(path.join(REPO_ROOT, "razorpay-checkout.js"), "utf8");
+  const checkout = readFileSync(path.join(PUBLIC_ROOT, "razorpay-checkout.js"), "utf8");
   const contributions = readFileSync(path.join(REPO_ROOT, "functions", "api", "contributions.js"), "utf8");
   assert.match(webhook, /proof_id/);
   assert.match(checkout, /Razorpay/);

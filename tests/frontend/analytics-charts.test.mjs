@@ -16,7 +16,9 @@ import path from "node:path";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
-const scriptSource = readFileSync(path.join(REPO_ROOT, "script.js"), "utf8");
+// Site files live in public/ (the only folder deployed to Pages).
+const PUBLIC_ROOT = path.join(REPO_ROOT, "public");
+const scriptSource = readFileSync(path.join(PUBLIC_ROOT, "script.js"), "utf8");
 
 function extractAnalyticsRenderChain(source) {
   const match = source.match(/\[\s*(render\w+(?:\s*,\s*render\w+)*)\s*\]\.forEach\(renderFn/);

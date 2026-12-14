@@ -10,11 +10,13 @@ import path from "node:path";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
-const fundsHtml = readFileSync(path.join(REPO_ROOT, "funds.html"), "utf8");
-const script = readFileSync(path.join(REPO_ROOT, "script.js"), "utf8");
-const header = readFileSync(path.join(REPO_ROOT, "header.js"), "utf8");
-const css = readFileSync(path.join(REPO_ROOT, "style.css"), "utf8");
-const checkout = readFileSync(path.join(REPO_ROOT, "razorpay-checkout.js"), "utf8");
+// Site files live in public/ (the only folder deployed to Pages).
+const PUBLIC_ROOT = path.join(REPO_ROOT, "public");
+const fundsHtml = readFileSync(path.join(PUBLIC_ROOT, "funds.html"), "utf8");
+const script = readFileSync(path.join(PUBLIC_ROOT, "script.js"), "utf8");
+const header = readFileSync(path.join(PUBLIC_ROOT, "header.js"), "utf8");
+const css = readFileSync(path.join(PUBLIC_ROOT, "style.css"), "utf8");
+const checkout = readFileSync(path.join(PUBLIC_ROOT, "razorpay-checkout.js"), "utf8");
 const migration = readFileSync(path.join(REPO_ROOT, "migrations/0023_christmas_fund_2k26.sql"), "utf8");
 
 function loadScriptHelpers() {

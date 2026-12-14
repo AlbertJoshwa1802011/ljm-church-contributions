@@ -34,6 +34,6 @@ npx wrangler d1 execute ljm-contributions-db --remote --file=./schema.sql
 ## 4. Local Development (Optional)
 If you are running the project locally using Wrangler pages dev, Wrangler will automatically create a local D1 SQLite file. Run:
 ```bash
-npx wrangler pages dev . --d1 DB=ljm-contributions-db
+npx wrangler pages dev public --d1 DB=ljm-contributions-db
 ```
 Inside the local app, Wrangler will run the database migrations automatically or prompt you to run them.

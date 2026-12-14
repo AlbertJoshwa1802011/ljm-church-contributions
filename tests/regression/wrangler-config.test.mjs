@@ -25,7 +25,7 @@ test("wrangler.jsonc binds D1 and does not declare a missing R2 bucket", () => {
 });
 
 test("deploy.yml pages deploy silences wrangler-action dirty-tree noise", () => {
-  assert.match(deployYml, /pages deploy \. --project-name=light-of-jesus-ministry-contributions --commit-dirty=true/);
+  assert.match(deployYml, /pages deploy public --project-name=light-of-jesus-ministry-contributions --commit-dirty=true/);
 });
 
 test("deploy.yml applies idempotent migration 0023 against remote D1", () => {
