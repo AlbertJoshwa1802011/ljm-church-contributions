@@ -10,6 +10,9 @@ is frozen, CI blocks a red suite from deploying, additive-only migrations). This
 file covers pitfalls and the milestone-planning ritual; `CONTRIBUTING.md` covers
 the engineering process. Both apply, together.
 
+Then read [`KNOWN_ISSUES.md`](./KNOWN_ISSUES.md): open problems found in
+production that are not fixed yet. Update it when you fix one or find a new one.
+
 ## Project shape
 
 - Static site (no build step, no bundler, no TypeScript, no linter) deployed
