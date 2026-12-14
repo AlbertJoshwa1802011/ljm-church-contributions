@@ -76,5 +76,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy . --project-name=light-of-jesus-ministry-contributions --commit-dirty=true
+          # Deploy only public/: deploying "." served every repo file (SQL dumps, .gs, configs).
+          # Functions are still picked up from ./functions in the repo root.
+          command: pages deploy public --project-name=light-of-jesus-ministry-contributions --commit-dirty=true
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}

@@ -184,7 +184,7 @@ After future changes, re-verify:
 4. Run `npm test` to ensure all 40+ tests pass
 5. **Commit with clear message** (one logical commit or related set)
 6. **Create PR** with description referencing this file
-7. Verify in browser at iPhone widths (use Chrome DevTools or `npx wrangler pages dev .`)
+7. Verify in browser at iPhone widths (use Chrome DevTools or `npx wrangler pages dev public`)
 8. **Request review** from trustee/project lead
 9. **Merge when approved**
 

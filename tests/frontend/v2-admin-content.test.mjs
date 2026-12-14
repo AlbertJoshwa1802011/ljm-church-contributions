@@ -11,7 +11,9 @@ import path from "node:path";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
-const v2Dir = path.join(REPO_ROOT, "v2");
+// Site files live in public/ (the only folder deployed to Pages).
+const PUBLIC_ROOT = path.join(REPO_ROOT, "public");
+const v2Dir = path.join(PUBLIC_ROOT, "v2");
 const v2Pages = readdirSync(v2Dir).filter((f) => f.endsWith(".html"));
 
 function readV2(name) {

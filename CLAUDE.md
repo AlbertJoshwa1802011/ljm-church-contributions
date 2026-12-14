@@ -13,16 +13,18 @@ the engineering process. Both apply, together.
 ## Project shape
 
 - Static site (no build step, no bundler, no TypeScript, no linter) deployed
-  to Cloudflare Pages. `index.html` + `script.js` + `style.css`/`theme.css`
-  are served as-is — nothing transpiles or type-checks them before they hit
-  production.
+  to Cloudflare Pages. Only the `public/` folder is deployed as site files
+  (`public/index.html` + `public/script.js` + `public/style.css`/`public/theme.css`
+  and `public/v2/`); never put SQL, `.gs`, docs or configs in `public/`. Site
+  files are served as-is — nothing transpiles or type-checks them before they
+  hit production.
 - Backend is Cloudflare Pages Functions under `functions/api/*.js`, backed by
   D1 (`schema.sql`). Deploys on every push to `main` via
   `.github/workflows/deploy.yml`.
 - Tests: `npm test` runs `node --test 'tests/**/*.test.mjs'`. `tests/api/*`
   exercise the Functions handlers directly against a real in-memory SQLite
   (via `tests/helpers/mock-d1.mjs`) standing in for D1. `tests/frontend/*`
-  statically parses `script.js`/`index.html` source — there is no jsdom or
+  statically parses `public/script.js`/`public/index.html` source — there is no jsdom or
   browser harness in this suite, so frontend tests check structural
   invariants (a called function is defined, a chain has the try/catch it's
   supposed to) rather than actually executing the DOM code.

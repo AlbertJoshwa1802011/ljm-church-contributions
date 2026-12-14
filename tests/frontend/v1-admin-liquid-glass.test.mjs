@@ -10,10 +10,12 @@ import path from "path";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
-const theme = readFileSync(path.join(REPO_ROOT, "theme.css"), "utf8");
-const admin = readFileSync(path.join(REPO_ROOT, "admin.html"), "utf8");
-const v2css = readFileSync(path.join(REPO_ROOT, "v2", "shared.css"), "utf8");
-const paymentModal = readFileSync(path.join(REPO_ROOT, "payment-modal.css"), "utf8");
+// Site files live in public/ (the only folder deployed to Pages).
+const PUBLIC_ROOT = path.join(REPO_ROOT, "public");
+const theme = readFileSync(path.join(PUBLIC_ROOT, "theme.css"), "utf8");
+const admin = readFileSync(path.join(PUBLIC_ROOT, "admin.html"), "utf8");
+const v2css = readFileSync(path.join(PUBLIC_ROOT, "v2", "shared.css"), "utf8");
+const paymentModal = readFileSync(path.join(PUBLIC_ROOT, "payment-modal.css"), "utf8");
 
 const THEME_PAGES = [
   "index.html",
@@ -106,7 +108,7 @@ test("theme.css: public cards/chips inherit glass (covers members, impact, funds
 
 test("every live theme.css module still loads the shared stylesheet", () => {
   for (const page of THEME_PAGES) {
-    const html = readFileSync(path.join(REPO_ROOT, page), "utf8");
+    const html = readFileSync(path.join(PUBLIC_ROOT, page), "utf8");
     assert.match(html, /href="theme\.css"/, `${page} must load theme.css`);
   }
 });
@@ -131,7 +133,7 @@ test("payment-modal.css: give modal shell is glass; class names stay frozen", ()
 
 test("frozen money path files are still the production handlers", () => {
   const webhook = readFileSync(path.join(REPO_ROOT, "functions", "api", "webhook.js"), "utf8");
-  const checkout = readFileSync(path.join(REPO_ROOT, "razorpay-checkout.js"), "utf8");
+  const checkout = readFileSync(path.join(PUBLIC_ROOT, "razorpay-checkout.js"), "utf8");
   const contributions = readFileSync(path.join(REPO_ROOT, "functions", "api", "contributions.js"), "utf8");
   assert.match(webhook, /proof_id/);
   assert.match(checkout, /Razorpay/);

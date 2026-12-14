@@ -26,7 +26,9 @@ import vm from "node:vm";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
-const html = readFileSync(path.join(REPO_ROOT, "v2", "index.html"), "utf8");
+// Site files live in public/ (the only folder deployed to Pages).
+const PUBLIC_ROOT = path.join(REPO_ROOT, "public");
+const html = readFileSync(path.join(PUBLIC_ROOT, "v2", "index.html"), "utf8");
 
 function extractHappeningScript(source) {
   const blocks = [...source.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);

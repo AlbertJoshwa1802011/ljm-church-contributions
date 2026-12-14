@@ -1,0 +1,9 @@
+# Security headers for every static file. Functions (/api/*) set their own headers.
+# Script/style CSP is not enforced yet: pages use inline scripts and handlers, and
+# the Razorpay checkout must keep working. Only framing is locked down here.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Referrer-Policy: strict-origin-when-cross-origin

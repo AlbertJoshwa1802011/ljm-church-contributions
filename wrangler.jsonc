@@ -1,9 +1,11 @@
 {
   // Cloudflare Pages configuration for LJM Church Contributions portal.
   // Static site (no build step) + Pages Functions in /functions/api with a D1 binding.
+  // Only public/ is uploaded as site files. Everything else in the repo (SQL, .gs,
+  // docs, configs, tests) must never be served, so keep site files in public/.
   "name": "light-of-jesus-ministry-contributions",
   "compatibility_date": "2026-06-01",
-  "pages_build_output_dir": ".",
+  "pages_build_output_dir": "public",
 
   "d1_databases": [
     {

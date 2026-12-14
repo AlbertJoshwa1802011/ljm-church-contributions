@@ -12,7 +12,9 @@ import path from "node:path";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
-const adminSource = readFileSync(path.join(REPO_ROOT, "admin.html"), "utf8");
+// Site files live in public/ (the only folder deployed to Pages).
+const PUBLIC_ROOT = path.join(REPO_ROOT, "public");
+const adminSource = readFileSync(path.join(PUBLIC_ROOT, "admin.html"), "utf8");
 
 function isFunctionDefined(source, name) {
   return new RegExp(`function\\s+${name}\\s*\\(`).test(source);
